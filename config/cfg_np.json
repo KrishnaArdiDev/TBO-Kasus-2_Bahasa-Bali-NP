@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "name": "CFG_Validasi_NP_Bahasa_Bali",
+    "version": "1.0.0",
+    "kelompok": "Kelompok 2 (Kasus 3 - Validasi NP)",
+    "start_symbol": "K",
+    "pola_didukung": ["S-P", "S-P-Ket"],
+    "notasi_baku": {
+      "fungsi": ["K", "S", "P", "Ket"],
+      "frasa": ["NP", "PP"],
+      "pos": ["Noun", "Adj", "Adv", "Pronoun", "Det", "Prep", "PropNoun"]
+    },
+    "kategori_teknis": {
+      "NP_Pred": "Subkategori frasa nomina khusus pengisi fungsi P (sesuai NPpred pada bahan ajar Week11 Slide 22) agar terpisah dari NP definit pengisi S.",
+      "NP_Loc": "Subkategori frasa nomina lokasi/tempat sebagai komplemen preposisi pada PP.",
+      "AdvP": "Frasa adverbia penanda keterangan waktu (mis. 'jani').",
+      "RelClause": "Klausa relatif pewatas nomina (mis. 'sane anteng').",
+      "Det_Art": "Subkelas Det untuk artikel persona Bahasa Bali ('i', 'ni') yang mendahului nomina/nama diri.",
+      "Title": "Subkelas Noun/sapaan kekerabatan atau gelar ('bli', 'gek', 'bapak', 'ibu', 'jero') di awal subjek.",
+      "PossPron": "Subkelas Pronoun untuk pronomina posesif pasca-nomina ('tiange', 'titiange', 'titiang').",
+      "PropPlace": "Subkelas PropNoun khusus nama tempat/wilayah ('denpasar', 'jimbaran', 'karangasem', 'bali', dll.).",
+      "Quant": "Subkelas Det/kuantifier jamak pasca-pronomina ('sami').",
+      "Rel": "Penghubung klausa relatif Bahasa Bali ('sane')."
+    }
+  },
+  "start_symbol": "K",
+  "rules": [
+    {"id": "R01", "lhs": "K", "rhs": ["S", "P"], "desc": "Pola minimum kalimat nominal S-P"},
+    {"id": "R02", "lhs": "K", "rhs": ["S", "P", "Ket"], "desc": "Pola perluasan kalimat nominal S-P-Ket"},
+
+    {"id": "R03", "lhs": "S", "rhs": ["NP"], "desc": "Fungsi Subjek diisi oleh NP definit"},
+    {"id": "R04", "lhs": "P", "rhs": ["NP_Pred"], "desc": "Fungsi Predikat diisi oleh NP predikatif (NPpred)"},
+    {"id": "R05", "lhs": "Ket", "rhs": ["PP"], "desc": "Fungsi Keterangan diisi oleh Frasa Preposisi"},
+    {"id": "R06", "lhs": "Ket", "rhs": ["AdvP"], "desc": "Fungsi Keterangan diisi oleh Frasa Adverbia waktu"},
+
+    {"id": "R07", "lhs": "NP", "rhs": ["Det_Art", "Noun"], "desc": "Subjek artikel persona + nomina kekerabatan (mis. I Bapa)"},
+    {"id": "R08", "lhs": "NP", "rhs": ["Det_Art", "PropNoun"], "desc": "Subjek artikel persona + nama diri (mis. I Wayan, Ni Luh)"},
+    {"id": "R09", "lhs": "NP", "rhs": ["Title", "PropNoun"], "desc": "Subjek sapaan/gelar + nama diri (mis. Bli Wayan, Gek Ayu)"},
+    {"id": "R10", "lhs": "NP", "rhs": ["Title", "Noun", "Det"], "desc": "Subjek gelar + nomina + demonstrativa (mis. Jero Mangku punika)"},
+    {"id": "R11", "lhs": "NP", "rhs": ["PropNoun"], "desc": "Subjek nama diri tunggal (mis. Putu)"},
+    {"id": "R12", "lhs": "NP", "rhs": ["Pronoun"], "desc": "Subjek pronomina persona tunggal (mis. Tiang, Ia, Ipun, Ida)"},
+    {"id": "R13", "lhs": "NP", "rhs": ["Pronoun", "Det"], "desc": "Subjek pronomina + demonstrativa (mis. Ida punika)"},
+    {"id": "R14", "lhs": "NP", "rhs": ["Pronoun", "Quant"], "desc": "Subjek pronomina jamak (mis. Ida sami)"},
+    {"id": "R15", "lhs": "NP", "rhs": ["Noun", "Det"], "desc": "Subjek nomina + demonstrativa pasca-nomina (mis. Cicing ento, Buku punika)"},
+    {"id": "R16", "lhs": "NP", "rhs": ["Noun", "PossPron"], "desc": "Subjek nomina + posesif pasca-nomina (mis. Pekak tiange, Ibu titiange)"},
+    {"id": "R17", "lhs": "NP", "rhs": ["Noun", "PropPlace", "Det"], "desc": "Subjek nomina tempat + nama tempat + demonstrativa (mis. Pura Besakih punika)"},
+
+    {"id": "R18", "lhs": "NP_Pred", "rhs": ["Noun"], "desc": "Predikat nomina tunggal (mis. guru, dokter, petani)"},
+    {"id": "R19", "lhs": "NP_Pred", "rhs": ["Noun", "Noun"], "desc": "Predikat frasa nomina majemuk dua kata (mis. punyan nyuh, pegawe negeri)"},
+    {"id": "R20", "lhs": "NP_Pred", "rhs": ["Noun", "Adj"], "desc": "Predikat frasa nomina + adjektiva pasca-nomina (mis. umah ageng, anak dueg)"},
+    {"id": "R21", "lhs": "NP_Pred", "rhs": ["Noun", "PossPron"], "desc": "Predikat frasa nomina + posesif (mis. druen titiange, timpal tiange)"},
+    {"id": "R22", "lhs": "NP_Pred", "rhs": ["Noun", "Noun", "PossPron"], "desc": "Predikat frasa nomina posesif bertingkat (mis. druen ibu titiange)"},
+    {"id": "R23", "lhs": "NP_Pred", "rhs": ["Noun", "PropPlace"], "desc": "Predikat nomina + nama tempat (mis. Pura Besakih)"},
+    {"id": "R24", "lhs": "NP_Pred", "rhs": ["Noun", "Noun", "PropPlace"], "desc": "Predikat frasa nomina 3 kata dengan pewatas tempat/bahasa (mis. guru basa Bali)"},
+    {"id": "R25", "lhs": "NP_Pred", "rhs": ["Noun", "Noun", "RelClause"], "desc": "Predikat frasa nomina dengan klausa relatif (mis. anak truna sane anteng)"},
+
+    {"id": "R26", "lhs": "RelClause", "rhs": ["Rel", "Adj"], "desc": "Klausa relatif pewatas nomina (sane + Adj)"},
+
+    {"id": "R27", "lhs": "PP", "rhs": ["Prep", "NP_Loc"], "desc": "Frasa preposisi lokasi (Prep + NP_Loc)"},
+    {"id": "R28", "lhs": "PP", "rhs": ["Prep", "Adj"], "desc": "Frasa preposisi waktu/asal (mis. uli cenik)"},
+
+    {"id": "R29", "lhs": "NP_Loc", "rhs": ["Noun"], "desc": "Komplemen preposisi berupa nomina tempat (mis. peken, desa, banjar)"},
+    {"id": "R30", "lhs": "NP_Loc", "rhs": ["PropPlace"], "desc": "Komplemen preposisi berupa nama tempat (mis. Denpasar, Jimbaran)"},
+    {"id": "R31", "lhs": "NP_Loc", "rhs": ["Noun", "Noun"], "desc": "Komplemen preposisi berupa frasa nomina 2 kata (mis. pura desa, kantor camat)"},
+
+    {"id": "R32", "lhs": "AdvP", "rhs": ["Adv"], "desc": "Frasa adverbia waktu tunggal (mis. jani)"}
+  ],
+  "lexicon": {
+    "Det_Art": ["i", "ni"],
+    "Title": ["bli", "gek", "bapak", "ibu", "jero"],
+    "Det": ["ento", "ene", "punika", "puniki"],
+    "Quant": ["sami"],
+    "Rel": ["sane"],
+    "Pronoun": ["tiang", "titiang", "ia", "ipun", "ida"],
+    "PossPron": ["tiange", "titiange", "titiang"],
+    "Prep": ["di", "ring", "uli"],
+    "Adv": ["jani"],
+    "PropNoun": [
+      "wayan", "putu", "made", "ayu", "luh", "kadek", "ketut", "nyoman", "komang"
+    ],
+    "PropPlace": [
+      "denpasar", "jimbaran", "karangasem", "mas", "ubud", "singaraja",
+      "gianyar", "besakih", "bali"
+    ],
+    "Adj": [
+      "cenik", "dueg", "anteng", "ririh", "ageng", "tradisional", "suci",
+      "alit", "sugih", "pait", "wareg", "mael"
+    ],
+    "Noun": [
+      "bapa", "meme", "guru", "dokter", "cicing", "buron", "gedang", "buah",
+      "punyan", "nyuh", "dagang", "peken", "gedong", "bale", "banjar",
+      "mahasiswa", "pekak", "pemangku", "pura", "desa", "pragina", "reraman",
+      "pegawe", "negeri", "kantor", "camat", "timpal-timpal", "anak", "kelian",
+      "truna", "petani", "undagi", "canang", "sari", "timpal", "nelayan", "sate",
+      "sekolah", "panglingsir", "penabuh", "gamelan", "tukang", "kayu", "umah",
+      "cerik-cerike", "sisia", "basa", "adi", "pande", "mas", "bapak", "carik",
+      "biang", "pasar", "mangku", "seniman", "tari", "juru", "tulis", "dasar",
+      "bata", "ibu", "pejabat", "lanang", "besi", "acarya", "pemacul", "ukir",
+      "kakasihan", "buku", "druen", "bendega", "segara", "genah", "pekaseh",
+      "rai", "sarga", "meong", "ingon-ingon", "adin", "paon", "abian",
+      "ubad", "terwelu", "wastanipun", "panyarikan"
+    ]
+  }
+}

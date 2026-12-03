@@ -1,0 +1,635 @@
+{
+  "environment": {
+    "python_version": "3.11.2",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "processor": "x86_64",
+    "benchmark_repeats": 25
+  },
+  "metrics": {
+    "TP": 25,
+    "FP": 1,
+    "TN": 24,
+    "FN": 0,
+    "total": 50,
+    "accuracy": 0.98,
+    "accuracy_frac": "49/50",
+    "precision": 0.9615,
+    "precision_frac": "25/26",
+    "recall": 1.0,
+    "recall_frac": "25/25",
+    "f1": 0.9804,
+    "tp_pattern_accuracy": 1.0,
+    "tp_pattern_frac": "25/25",
+    "tp_pred_accuracy": 1.0,
+    "tp_pred_frac": "25/25",
+    "cnf_valid": true,
+    "cnf_violations": [],
+    "cfg_rules_count": 173,
+    "cfg_syntax_rules_count": 32,
+    "cfg_lexicon_rules_count": 141,
+    "cnf_rules_count": 363,
+    "cnf_binary_rules_count": 28,
+    "cnf_terminal_rules_count": 335
+  },
+  "runtime_by_token_length": [
+    {
+      "token_length": 2,
+      "num_sentences": 1,
+      "mean_ms": 0.0079,
+      "median_ms": 0.0079,
+      "min_ms": 0.0079,
+      "max_ms": 0.0079
+    },
+    {
+      "token_length": 3,
+      "num_sentences": 9,
+      "mean_ms": 0.0127,
+      "median_ms": 0.0126,
+      "min_ms": 0.0103,
+      "max_ms": 0.0159
+    },
+    {
+      "token_length": 4,
+      "num_sentences": 16,
+      "mean_ms": 0.0152,
+      "median_ms": 0.0138,
+      "min_ms": 0.0097,
+      "max_ms": 0.0224
+    },
+    {
+      "token_length": 5,
+      "num_sentences": 16,
+      "mean_ms": 0.0241,
+      "median_ms": 0.0237,
+      "min_ms": 0.0159,
+      "max_ms": 0.0313
+    },
+    {
+      "token_length": 6,
+      "num_sentences": 4,
+      "mean_ms": 0.0308,
+      "median_ms": 0.0346,
+      "min_ms": 0.0135,
+      "max_ms": 0.0404
+    },
+    {
+      "token_length": 7,
+      "num_sentences": 4,
+      "mean_ms": 0.0478,
+      "median_ms": 0.0479,
+      "min_ms": 0.0409,
+      "max_ms": 0.0546
+    }
+  ],
+  "errors": [
+    {
+      "id": "NEG-21",
+      "kalimat_bali": "Ida punika dokter dokter.",
+      "gold_valid": 0,
+      "pred_valid": 1,
+      "kategori_uji": "Negatif - batas dan kasus sulit",
+      "pred_pola": "S-P",
+      "spans": "S=ida punika (NP, token 1..2), P=dokter dokter (NP_Pred, token 3..4)",
+      "diagnostic": "VALID: simbol awal 'K' ditemukan pada sel puncak X[1,4].",
+      "alasan_gold": "Kasus sulit (potensi overgeneration): CFG umum NP -> Noun Noun berisiko menerima deret dua nomina identik 'dokter dokter'."
+    }
+  ],
+  "ambiguous_cases": [],
+  "tree_inspections": [
+    {
+      "id": "POS-01",
+      "kalimat_bali": "I Bapa guru.",
+      "gold_pola": "S-P",
+      "pred_pola": "S-P",
+      "pred_tipe": "NP",
+      "spans": "S=i bapa (NP, token 1..2), P=guru (NP_Pred, token 3..3)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..3]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Det_Art: 'i' [1]\n│       └── Noun: 'bapa' [2]\n└── P [3..3]\n    └── NP_Pred [3..3]\n        └── Noun: 'guru' [3]",
+      "png_file": "POS-01_tree.png"
+    },
+    {
+      "id": "POS-02",
+      "kalimat_bali": "Punyan ento punyan nyuh.",
+      "gold_pola": "S-P",
+      "pred_pola": "S-P",
+      "pred_tipe": "NP",
+      "spans": "S=punyan ento (NP, token 1..2), P=punyan nyuh (NP_Pred, token 3..4)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..4]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Noun: 'punyan' [1]\n│       └── Det: 'ento' [2]\n└── P [3..4]\n    └── NP_Pred [3..4]\n        ├── Noun: 'punyan' [3]\n        └── Noun: 'nyuh' [4]",
+      "png_file": "POS-02_tree.png"
+    },
+    {
+      "id": "POS-03",
+      "kalimat_bali": "I Meme dagang di peken.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=i meme (NP, token 1..2), P=dagang (NP_Pred, token 3..3), Ket=di peken (PP, token 4..5)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..5]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Det_Art: 'i' [1]\n│       └── Noun: 'meme' [2]\n├── P [3..3]\n│   └── NP_Pred [3..3]\n│       └── Noun: 'dagang' [3]\n└── Ket [4..5]\n    └── PP [4..5]\n        ├── Prep: 'di' [4]\n        └── NP_Loc [5..5]\n            └── Noun: 'peken' [5]",
+      "png_file": "POS-03_tree.png"
+    },
+    {
+      "id": "POS-04",
+      "kalimat_bali": "Gek Ayu pragina uli cenik.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=gek ayu (NP, token 1..2), P=pragina (NP_Pred, token 3..3), Ket=uli cenik (PP, token 4..5)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..5]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Title: 'gek' [1]\n│       └── PropNoun: 'ayu' [2]\n├── P [3..3]\n│   └── NP_Pred [3..3]\n│       └── Noun: 'pragina' [3]\n└── Ket [4..5]\n    └── PP [4..5]\n        ├── Prep: 'uli' [4]\n        └── Adj: 'cenik' [5]",
+      "png_file": "POS-04_tree.png"
+    },
+    {
+      "id": "POS-05",
+      "kalimat_bali": "Tiang dokter jani.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=tiang (NP, token 1..1), P=dokter (NP_Pred, token 2..2), Ket=jani (AdvP, token 3..3)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..3]\n├── S [1..1]\n│   └── NP [1..1]\n│       └── Pronoun: 'tiang' [1]\n├── P [2..2]\n│   └── NP_Pred [2..2]\n│       └── Noun: 'dokter' [2]\n└── Ket [3..3]\n    └── AdvP [3..3]\n        └── Adv: 'jani' [3]",
+      "png_file": "POS-05_tree.png"
+    },
+    {
+      "id": "POS-06",
+      "kalimat_bali": "Reraman tiange pegawe negeri di kantor camat.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=reraman tiange (NP, token 1..2), P=pegawe negeri (NP_Pred, token 3..4), Ket=di kantor camat (PP, token 5..7)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..7]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Noun: 'reraman' [1]\n│       └── PossPron: 'tiange' [2]\n├── P [3..4]\n│   └── NP_Pred [3..4]\n│       ├── Noun: 'pegawe' [3]\n│       └── Noun: 'negeri' [4]\n└── Ket [5..7]\n    └── PP [5..7]\n        ├── Prep: 'di' [5]\n        └── NP_Loc [6..7]\n            ├── Noun: 'kantor' [6]\n            └── Noun: 'camat' [7]",
+      "png_file": "POS-06_tree.png"
+    },
+    {
+      "id": "POS-07",
+      "kalimat_bali": "Ipun anak truna sane anteng di desa.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=ipun (NP, token 1..1), P=anak truna sane anteng (NP_Pred, token 2..5), Ket=di desa (PP, token 6..7)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..7]\n├── S [1..1]\n│   └── NP [1..1]\n│       └── Pronoun: 'ipun' [1]\n├── P [2..5]\n│   └── NP_Pred [2..5]\n│       ├── Noun: 'anak' [2]\n│       ├── Noun: 'truna' [3]\n│       └── RelClause [4..5]\n│           ├── Rel: 'sane' [4]\n│           └── Adj: 'anteng' [5]\n└── Ket [6..7]\n    └── PP [6..7]\n        ├── Prep: 'di' [6]\n        └── NP_Loc [7..7]\n            └── Noun: 'desa' [7]",
+      "png_file": "POS-07_tree.png"
+    },
+    {
+      "id": "POS-08",
+      "kalimat_bali": "I Wayan petani.",
+      "gold_pola": "S-P",
+      "pred_pola": "S-P",
+      "pred_tipe": "NP",
+      "spans": "S=i wayan (NP, token 1..2), P=petani (NP_Pred, token 3..3)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..3]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Det_Art: 'i' [1]\n│       └── PropNoun: 'wayan' [2]\n└── P [3..3]\n    └── NP_Pred [3..3]\n        └── Noun: 'petani' [3]",
+      "png_file": "POS-08_tree.png"
+    },
+    {
+      "id": "POS-09",
+      "kalimat_bali": "Bapa tiange undagi.",
+      "gold_pola": "S-P",
+      "pred_pola": "S-P",
+      "pred_tipe": "NP",
+      "spans": "S=bapa tiange (NP, token 1..2), P=undagi (NP_Pred, token 3..3)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..3]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Noun: 'bapa' [1]\n│       └── PossPron: 'tiange' [2]\n└── P [3..3]\n    └── NP_Pred [3..3]\n        └── Noun: 'undagi' [3]",
+      "png_file": "POS-09_tree.png"
+    },
+    {
+      "id": "POS-10",
+      "kalimat_bali": "I Made dagang sate di Jimbaran.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=i made (NP, token 1..2), P=dagang sate (NP_Pred, token 3..4), Ket=di jimbaran (PP, token 5..6)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..6]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Det_Art: 'i' [1]\n│       └── PropNoun: 'made' [2]\n├── P [3..4]\n│   └── NP_Pred [3..4]\n│       ├── Noun: 'dagang' [3]\n│       └── Noun: 'sate' [4]\n└── Ket [5..6]\n    └── PP [5..6]\n        ├── Prep: 'di' [5]\n        └── NP_Loc [6..6]\n            └── PropPlace: 'jimbaran' [6]",
+      "png_file": "POS-10_tree.png"
+    },
+    {
+      "id": "POS-11",
+      "kalimat_bali": "Pekak tiange panglingsir ring banjar.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=pekak tiange (NP, token 1..2), P=panglingsir (NP_Pred, token 3..3), Ket=ring banjar (PP, token 4..5)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..5]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Noun: 'pekak' [1]\n│       └── PossPron: 'tiange' [2]\n├── P [3..3]\n│   └── NP_Pred [3..3]\n│       └── Noun: 'panglingsir' [3]\n└── Ket [4..5]\n    └── PP [4..5]\n        ├── Prep: 'ring' [4]\n        └── NP_Loc [5..5]\n            └── Noun: 'banjar' [5]",
+      "png_file": "POS-11_tree.png"
+    },
+    {
+      "id": "POS-12",
+      "kalimat_bali": "Ni Kadek penabuh gamelan jani.",
+      "gold_pola": "S-P-Ket",
+      "pred_pola": "S-P-Ket",
+      "pred_tipe": "NP",
+      "spans": "S=ni kadek (NP, token 1..2), P=penabuh gamelan (NP_Pred, token 3..4), Ket=jani (AdvP, token 5..5)",
+      "yield_match": true,
+      "num_parses": 1,
+      "ascii_tree": "K [1..5]\n├── S [1..2]\n│   └── NP [1..2]\n│       ├── Det_Art: 'ni' [1]\n│       └── PropNoun: 'kadek' [2]\n├── P [3..4]\n│   └── NP_Pred [3..4]\n│       ├── Noun: 'penabuh' [3]\n│       └── Noun: 'gamelan' [4]\n└── Ket [5..5]\n    └── AdvP [5..5]\n        └── Adv: 'jani' [5]",
+      "png_file": "POS-12_tree.png"
+    }
+  ],
+  "cyk_samples": {
+    "valid": {
+      "kalimat": "I Meme dagang di peken.",
+      "tokens": [
+        "i",
+        "meme",
+        "dagang",
+        "di",
+        "peken"
+      ],
+      "accepted": true,
+      "diagnostic": "VALID: simbol awal 'K' ditemukan pada sel puncak X[1,5].",
+      "formatted_table": "Token (1..5): 1:i | 2:meme | 3:dagang | 4:di | 5:peken\n\nTabel Segitiga CYK (X[i,j]):\n  Span 5: X[1,5]={K}\n  Span 4: X[1,4]=∅  |  X[2,5]={X1}\n  Span 3: X[1,3]={K}  |  X[2,4]=∅  |  X[3,5]={X1}\n  Span 2: X[1,2]={S}  |  X[2,3]={NP_Loc, P}  |  X[3,4]=∅  |  X[4,5]={Ket}\n  Span 1: X[1,1]={Det_Art}  |  X[2,2]={NP_Loc, Noun, P}  |  X[3,3]={NP_Loc, Noun, P}  |  X[4,4]={Prep}  |  X[5,5]={NP_Loc, Noun, P}",
+      "rows": [
+        {
+          "span": "(1,1)",
+          "length": 1,
+          "substring": "i",
+          "nonterminals": "Det_Art",
+          "backpointers": "Det_Art -> 'i'"
+        },
+        {
+          "span": "(2,2)",
+          "length": 1,
+          "substring": "meme",
+          "nonterminals": "NP_Loc, Noun, P",
+          "backpointers": "NP_Loc -> 'meme', Noun -> 'meme', P -> 'meme'"
+        },
+        {
+          "span": "(3,3)",
+          "length": 1,
+          "substring": "dagang",
+          "nonterminals": "NP_Loc, Noun, P",
+          "backpointers": "NP_Loc -> 'dagang', Noun -> 'dagang', P -> 'dagang'"
+        },
+        {
+          "span": "(4,4)",
+          "length": 1,
+          "substring": "di",
+          "nonterminals": "Prep",
+          "backpointers": "Prep -> 'di'"
+        },
+        {
+          "span": "(5,5)",
+          "length": 1,
+          "substring": "peken",
+          "nonterminals": "NP_Loc, Noun, P",
+          "backpointers": "NP_Loc -> 'peken', Noun -> 'peken', P -> 'peken'"
+        },
+        {
+          "span": "(1,2)",
+          "length": 2,
+          "substring": "i meme",
+          "nonterminals": "S",
+          "backpointers": "S -> Det_Art(1,1) + Noun(2,2)"
+        },
+        {
+          "span": "(2,3)",
+          "length": 2,
+          "substring": "meme dagang",
+          "nonterminals": "NP_Loc, P",
+          "backpointers": "NP_Loc -> Noun(2,2) + Noun(3,3), P -> Noun(2,2) + Noun(3,3)"
+        },
+        {
+          "span": "(3,4)",
+          "length": 2,
+          "substring": "dagang di",
+          "nonterminals": "∅",
+          "backpointers": "-"
+        },
+        {
+          "span": "(4,5)",
+          "length": 2,
+          "substring": "di peken",
+          "nonterminals": "Ket",
+          "backpointers": "Ket -> Prep(4,4) + NP_Loc(5,5)"
+        },
+        {
+          "span": "(1,3)",
+          "length": 3,
+          "substring": "i meme dagang",
+          "nonterminals": "K",
+          "backpointers": "K -> S(1,2) + P(3,3)"
+        },
+        {
+          "span": "(2,4)",
+          "length": 3,
+          "substring": "meme dagang di",
+          "nonterminals": "∅",
+          "backpointers": "-"
+        },
+        {
+          "span": "(3,5)",
+          "length": 3,
+          "substring": "dagang di peken",
+          "nonterminals": "X1",
+          "backpointers": "X1 -> P(3,3) + Ket(4,5)"
+        },
+        {
+          "span": "(1,4)",
+          "length": 4,
+          "substring": "i meme dagang di",
+          "nonterminals": "∅",
+          "backpointers": "-"
+        },
+        {
+          "span": "(2,5)",
+          "length": 4,
+          "substring": "meme dagang di peken",
+          "nonterminals": "X1",
+          "backpointers": "X1 -> P(2,3) + Ket(4,5)"
+        },
+        {
+          "span": "(1,5)",
+          "length": 5,
+          "substring": "i meme dagang di peken",
+          "nonterminals": "K",
+          "backpointers": "K -> S(1,2) + X1(3,5)"
+        }
+      ]
+    },
+    "invalid": {
+      "kalimat": "Guru I Bapa.",
+      "tokens": [
+        "guru",
+        "i",
+        "bapa"
+      ],
+      "accepted": false,
+      "diagnostic": "TIDAK VALID menurut grammar: semua token dikenal di leksikon, namun simbol awal 'K' tidak ditemukan pada sel puncak X[1,3] (isi sel: ∅ (himpunan kosong)).",
+      "formatted_table": "Token (1..3): 1:guru | 2:i | 3:bapa\n\nTabel Segitiga CYK (X[i,j]):\n  Span 3: X[1,3]=∅\n  Span 2: X[1,2]=∅  |  X[2,3]={S}\n  Span 1: X[1,1]={NP_Loc, Noun, P}  |  X[2,2]={Det_Art}  |  X[3,3]={NP_Loc, Noun, P}",
+      "rows": [
+        {
+          "span": "(1,1)",
+          "length": 1,
+          "substring": "guru",
+          "nonterminals": "NP_Loc, Noun, P",
+          "backpointers": "NP_Loc -> 'guru', Noun -> 'guru', P -> 'guru'"
+        },
+        {
+          "span": "(2,2)",
+          "length": 1,
+          "substring": "i",
+          "nonterminals": "Det_Art",
+          "backpointers": "Det_Art -> 'i'"
+        },
+        {
+          "span": "(3,3)",
+          "length": 1,
+          "substring": "bapa",
+          "nonterminals": "NP_Loc, Noun, P",
+          "backpointers": "NP_Loc -> 'bapa', Noun -> 'bapa', P -> 'bapa'"
+        },
+        {
+          "span": "(1,2)",
+          "length": 2,
+          "substring": "guru i",
+          "nonterminals": "∅",
+          "backpointers": "-"
+        },
+        {
+          "span": "(2,3)",
+          "length": 2,
+          "substring": "i bapa",
+          "nonterminals": "S",
+          "backpointers": "S -> Det_Art(2,2) + Noun(3,3)"
+        },
+        {
+          "span": "(1,3)",
+          "length": 3,
+          "substring": "guru i bapa",
+          "nonterminals": "∅",
+          "backpointers": "-"
+        }
+      ]
+    }
+  },
+  "cnf_transform_summary": {
+    "epsilon_removed": [],
+    "unit_removed_count": 10,
+    "unit_removed": [
+      "S -> NP",
+      "P -> NP_Pred",
+      "Ket -> PP",
+      "Ket -> AdvP",
+      "NP -> PropNoun",
+      "NP -> Pronoun",
+      "NP_Pred -> Noun",
+      "NP_Loc -> Noun",
+      "NP_Loc -> PropPlace",
+      "AdvP -> Adv"
+    ],
+    "non_productive_removed": [],
+    "unreachable_removed": [
+      "Adv",
+      "AdvP",
+      "NP",
+      "NP_Pred",
+      "PP"
+    ],
+    "binarization_aux": {
+      "X1": {
+        "from_rule": "K -> S P Ket",
+        "represents": [
+          "P",
+          "Ket"
+        ]
+      },
+      "X2": {
+        "from_rule": "P -> Noun Noun PossPron",
+        "represents": [
+          "Noun",
+          "PossPron"
+        ]
+      },
+      "X3": {
+        "from_rule": "P -> Noun Noun PropPlace",
+        "represents": [
+          "Noun",
+          "PropPlace"
+        ]
+      },
+      "X4": {
+        "from_rule": "P -> Noun Noun RelClause",
+        "represents": [
+          "Noun",
+          "RelClause"
+        ]
+      },
+      "X5": {
+        "from_rule": "S -> Title Noun Det",
+        "represents": [
+          "Noun",
+          "Det"
+        ]
+      },
+      "X6": {
+        "from_rule": "S -> Noun PropPlace Det",
+        "represents": [
+          "PropPlace",
+          "Det"
+        ]
+      }
+    },
+    "transform_log": [
+      {
+        "stage": "unit_elimination",
+        "before": "Ket -> PP -> Prep NP_Loc",
+        "after": "Ket -> Prep NP_Loc",
+        "reason": "Menghilangkan unit production sepanjang rantai Ket -> PP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "Ket -> PP -> Prep Adj",
+        "after": "Ket -> Prep Adj",
+        "reason": "Menghilangkan unit production sepanjang rantai Ket -> PP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun Noun",
+        "after": "P -> Noun Noun",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun Adj",
+        "after": "P -> Noun Adj",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun PossPron",
+        "after": "P -> Noun PossPron",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun Noun PossPron",
+        "after": "P -> Noun Noun PossPron",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun PropPlace",
+        "after": "P -> Noun PropPlace",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun Noun PropPlace",
+        "after": "P -> Noun Noun PropPlace",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "P -> NP_Pred -> Noun Noun RelClause",
+        "after": "P -> Noun Noun RelClause",
+        "reason": "Menghilangkan unit production sepanjang rantai P -> NP_Pred"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Det_Art Noun",
+        "after": "S -> Det_Art Noun",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Det_Art PropNoun",
+        "after": "S -> Det_Art PropNoun",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Title PropNoun",
+        "after": "S -> Title PropNoun",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Title Noun Det",
+        "after": "S -> Title Noun Det",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Pronoun Det",
+        "after": "S -> Pronoun Det",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Pronoun Quant",
+        "after": "S -> Pronoun Quant",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Noun Det",
+        "after": "S -> Noun Det",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Noun PossPron",
+        "after": "S -> Noun PossPron",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "unit_elimination",
+        "before": "S -> NP -> Noun PropPlace Det",
+        "after": "S -> Noun PropPlace Det",
+        "reason": "Menghilangkan unit production sepanjang rantai S -> NP"
+      },
+      {
+        "stage": "binarization",
+        "before": "K -> S P Ket",
+        "after": "K -> S X1, X1 -> P Ket",
+        "reason": "Memecah RHS berpanjang 3 menjadi produksi biner CNF"
+      },
+      {
+        "stage": "binarization",
+        "before": "P -> Noun Noun PossPron",
+        "after": "P -> Noun X2, X2 -> Noun PossPron",
+        "reason": "Memecah RHS berpanjang 3 menjadi produksi biner CNF"
+      },
+      {
+        "stage": "binarization",
+        "before": "P -> Noun Noun PropPlace",
+        "after": "P -> Noun X3, X3 -> Noun PropPlace",
+        "reason": "Memecah RHS berpanjang 3 menjadi produksi biner CNF"
+      },
+      {
+        "stage": "binarization",
+        "before": "P -> Noun Noun RelClause",
+        "after": "P -> Noun X4, X4 -> Noun RelClause",
+        "reason": "Memecah RHS berpanjang 3 menjadi produksi biner CNF"
+      },
+      {
+        "stage": "binarization",
+        "before": "S -> Title Noun Det",
+        "after": "S -> Title X5, X5 -> Noun Det",
+        "reason": "Memecah RHS berpanjang 3 menjadi produksi biner CNF"
+      },
+      {
+        "stage": "binarization",
+        "before": "S -> Noun PropPlace Det",
+        "after": "S -> Noun X6, X6 -> PropPlace Det",
+        "reason": "Memecah RHS berpanjang 3 menjadi produksi biner CNF"
+      }
+    ]
+  }
+}
