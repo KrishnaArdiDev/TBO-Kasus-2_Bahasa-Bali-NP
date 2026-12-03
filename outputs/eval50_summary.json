@@ -1,8 +1,8 @@
 {
   "environment": {
-    "python_version": "3.11.2",
-    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
-    "processor": "x86_64",
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
     "benchmark_repeats": 25
   },
   "metrics": {
@@ -35,50 +35,50 @@
     {
       "token_length": 2,
       "num_sentences": 1,
-      "mean_ms": 0.0079,
-      "median_ms": 0.0079,
-      "min_ms": 0.0079,
-      "max_ms": 0.0079
+      "mean_ms": 0.0137,
+      "median_ms": 0.0137,
+      "min_ms": 0.0137,
+      "max_ms": 0.0137
     },
     {
       "token_length": 3,
       "num_sentences": 9,
-      "mean_ms": 0.0127,
-      "median_ms": 0.0126,
-      "min_ms": 0.0103,
-      "max_ms": 0.0159
+      "mean_ms": 0.0155,
+      "median_ms": 0.013,
+      "min_ms": 0.0094,
+      "max_ms": 0.0268
     },
     {
       "token_length": 4,
       "num_sentences": 16,
-      "mean_ms": 0.0152,
-      "median_ms": 0.0138,
-      "min_ms": 0.0097,
-      "max_ms": 0.0224
+      "mean_ms": 0.0146,
+      "median_ms": 0.0144,
+      "min_ms": 0.0096,
+      "max_ms": 0.0204
     },
     {
       "token_length": 5,
       "num_sentences": 16,
-      "mean_ms": 0.0241,
-      "median_ms": 0.0237,
-      "min_ms": 0.0159,
-      "max_ms": 0.0313
+      "mean_ms": 0.0247,
+      "median_ms": 0.0227,
+      "min_ms": 0.0173,
+      "max_ms": 0.0414
     },
     {
       "token_length": 6,
       "num_sentences": 4,
-      "mean_ms": 0.0308,
-      "median_ms": 0.0346,
-      "min_ms": 0.0135,
-      "max_ms": 0.0404
+      "mean_ms": 0.0363,
+      "median_ms": 0.0343,
+      "min_ms": 0.0337,
+      "max_ms": 0.0429
     },
     {
       "token_length": 7,
       "num_sentences": 4,
-      "mean_ms": 0.0478,
-      "median_ms": 0.0479,
-      "min_ms": 0.0409,
-      "max_ms": 0.0546
+      "mean_ms": 0.0422,
+      "median_ms": 0.0405,
+      "min_ms": 0.0359,
+      "max_ms": 0.0516
     }
   ],
   "errors": [
